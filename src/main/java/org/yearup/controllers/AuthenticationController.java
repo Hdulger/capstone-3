@@ -77,7 +77,8 @@ public class AuthenticationController {
         }
 
         // create user
-        User user = userService.create(new User(0, newUser.getUsername(), newUser.getPassword(), newUser.getRole()));
+        User user = userService.create(
+                new User(0, newUser.getUsername(), newUser.getPassword(), newUser.getRole()));
 
         // create profile
         Profile profile = new Profile();

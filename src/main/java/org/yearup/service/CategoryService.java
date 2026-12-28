@@ -7,7 +7,8 @@ import org.yearup.repository.CategoryRepository;
 import java.util.List;
 
 @Service
-public class CategoryService
+public class
+CategoryService
 {
     private final CategoryRepository categoryRepository;
 
