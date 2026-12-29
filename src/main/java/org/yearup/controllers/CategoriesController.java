@@ -10,8 +10,6 @@ import org.yearup.models.Category;
 import org.yearup.models.Product;
 import org.yearup.service.CategoryService;
 import org.yearup.service.ProductService;
-
-import java.util.ArrayList;
 import java.util.List;
 
 // add the annotations to make this a REST controller
@@ -22,8 +20,7 @@ import java.util.List;
 // add annotation to allow cross site origin requests
 @CrossOrigin
 
-public class CategoriesController
-{
+public class CategoriesController {
     private CategoryService categoryService;
     private ProductService productService;
 
@@ -43,9 +40,6 @@ public class CategoriesController
         return ResponseEntity.ok(categories);
     }
 
-
-
-
     // add the appropriate annotation for a get action
     @GetMapping("/{id}")
     public Category getById(@PathVariable int id)
@@ -61,9 +55,8 @@ public class CategoriesController
     // the url to return all products in category 1 would look like this
     // https://localhost:8080/categories/1/products
     @GetMapping("/{categoryId}/products")
-    public List<Product> getProductsById(@PathVariable int categoryId)
+    public List<Product> getProductsByCategoryId(@PathVariable int categoryId)
     {
-
         // get a list of product by categoryId
         return productService.listByCategoryId(categoryId);
     }
